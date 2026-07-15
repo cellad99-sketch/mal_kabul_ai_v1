@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Özcan Akıllı Mal Kabul V1</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Özcan Akıllı Mal Kabul</h1>
+      <p>SKT/TETT, irsaliye/fatura ve ürün kabul takip sistemi</p>
+    </div>
+    <button id="installBtn" class="ghost hidden">Ana ekrana ekle</button>
+  </header>
+
+  <main class="container">
+    <section class="cards">
+      <div class="stat danger"><span id="expiredCount">0</span><small>Süresi Geçen</small></div>
+      <div class="stat warning"><span id="soonCount">0</span><small>30 Gün İçinde</small></div>
+      <div class="stat ok"><span id="totalCount">0</span><small>Toplam Kayıt</small></div>
+    </section>
+
+    <section class="panel">
+      <h2>Yeni Ürün Kaydı</h2>
+      <form id="productForm">
+        <label>Ürün Fotoğrafı
+          <input type="file" id="photo" accept="image/*" capture="environment" />
+        </label>
+        <div id="previewWrap" class="preview hidden"><img id="preview" alt="Ürün fotoğrafı önizleme" /></div>
+
+        <label>Ürün Adı *<input required id="productName" placeholder="Örn: Dana Bonfile" /></label>
+        <div class="grid2">
+          <label>SKT/TETT *<input required id="expiryDate" type="date" /></label>
+          <label>Belge Tipi
+            <select id="docType"><option>İrsaliye</option><option>Fatura</option><option>İrsaliye + Fatura</option><option>Diğer</option></select>
+          </label>
+        </div>
+        <div class="grid2">
+          <label>İrsaliye/Fatura No *<input required id="docNo" placeholder="Belge numarası" /></label>
+          <label>Lot/Parti No<input id="lotNo" placeholder="Lot veya parti no" /></label>
+        </div>
+        <div class="grid2">
+          <label>Tedarikçi<input id="supplier" placeholder="Tedarikçi firma" /></label>
+          <label>Depo/Birim
+            <select id="unit"><option>Mal Kabul</option><option>Kuru Depo</option><option>Soğuk Depo</option><option>Donuk Depo</option><option>Mutfak</option><option>Pastane</option><option>Bar</option><option>Housekeeping</option><option>Teknik</option></select>
+          </label>
+        </div>
+        <label>Not / Uygunsuzluk<input id="note" placeholder="Ambalaj hasarı, sıcaklık, eksik belge vb." /></label>
+        <button type="submit" class="primary">Kaydet</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Kayıtlar</h2>
+        <div class="toolbar-actions">
+          <input id="search" placeholder="Ara: ürün, belge, tedarikçi" />
+          <button id="exportCsv" class="secondary">CSV Aktar</button>
+          <button id="clearAll" class="dangerBtn">Tümünü Sil</button>
+        </div>
+      </div>
+      <div id="records" class="records"></div>
+    </section>
+  </main>
+
+  <template id="recordTpl">
+    <article class="record">
+      <img class="thumb" />
+      <div class="recordBody">
+        <div class="recordTop">
+          <h3></h3><span class="badge"></span>
+        </div>
+        <p class="meta"></p>
+        <p class="meta2"></p>
+        <p class="note"></p>
+      </div>
+      <button class="delete" title="Sil">×</button>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
